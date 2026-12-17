@@ -1,3 +1,5 @@
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 // Keep long lists readable with native scrolling, including without JavaScript.
 for (const button of document.querySelectorAll('.expand')) {
   const list = document.getElementById(button.getAttribute('aria-controls'));
@@ -37,56 +39,83 @@ for (const button of document.querySelectorAll('.expand')) {
   layout();
   button.hidden = false;
   button.addEventListener('click', () => {
+    const start = list.offsetHeight;
+    list.getAnimations().forEach(animation => animation.cancel());
     const open = list.classList.toggle('expanded');
     button.setAttribute('aria-expanded', String(open));
     button.textContent = open ? 'Show less' : 'Show all';
     list.tabIndex = open ? -1 : 0;
     layout();
+    if (!reduceMotion.matches) {
+      list.animate([{ maxHeight: start + 'px' }, { maxHeight: list.offsetHeight + 'px' }],
+        { duration: 280, easing: 'cubic-bezier(.22,.7,.3,1)' });
+    }
   });
 }
 
-const studies = document.getElementById('studies');
-if (studies) {
-  const slides = [...studies.children];
-  const controls = document.querySelector('.controls');
+for (const track of document.querySelectorAll('[data-carousel]')) {
+  const slides = [...track.children];
+  const controls = track.nextElementSibling;
   const [prev, next] = controls.querySelectorAll('button');
   const range = controls.querySelector('input');
   const counter = controls.querySelector('span');
   let current = 0;
-  range.max = slides.length;
-  controls.hidden = false;
-  studies.classList.add('slider');
+  let visible = 1;
+  let stride = 0;
+  let destination = null;
+  track.classList.add('slider');
 
   function update(index) {
+    const last = slides.length - visible;
     current = index;
     prev.disabled = index === 0;
-    next.disabled = index === slides.length - 1;
-    counter.textContent = (index + 1) + ' / ' + slides.length;
+    next.disabled = index === last;
+    const position = visible === 1 ? String(index + 1) : (index + 1) + '–' + (index + visible);
+    counter.textContent = position + ' / ' + slides.length;
     range.value = index + 1;
-    range.style.setProperty('--progress', index / (slides.length - 1) * 100 + '%');
-    range.setAttribute('aria-valuetext', slides[index].querySelector('h3').textContent);
+    range.style.setProperty('--progress', index / Math.max(last, 1) * 100 + '%');
+    const titles = slides.slice(index, index + visible).map(slide => slide.querySelector('h3, a').textContent.trim());
+    range.setAttribute('aria-valuetext', titles.join(', '));
   }
 
-  function show(index) {
-    if (!slides[index]) return;
-    studies.scrollLeft = index * studies.clientWidth;
+  function show(index, animate = false) {
+    index = Math.max(0, Math.min(index, slides.length - visible));
+    const smooth = animate && !reduceMotion.matches;
+    destination = smooth ? index : null;
+    track.scrollTo({ left: index * stride, behavior: smooth ? 'smooth' : 'instant' });
     update(index);
   }
 
-  prev.addEventListener('click', () => show(current - 1));
-  next.addEventListener('click', () => show(current + 1));
+  function measure() {
+    visible = Math.min(slides.length, Number(getComputedStyle(track).getPropertyValue('--visible')) || 1);
+    stride = slides.length > 1 ? slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left : 0;
+    range.max = slides.length - visible + 1;
+    controls.hidden = visible === slides.length;
+    show(current);
+  }
+
+  prev.addEventListener('click', () => show(current - 1, true));
+  next.addEventListener('click', () => show(current + 1, true));
   range.addEventListener('input', () => show(range.valueAsNumber - 1));
 
   // Touch swipes, tabbing to links, and fragment navigation can all move the list.
-  studies.addEventListener('scroll', () => {
-    const index = Math.round(studies.scrollLeft / studies.clientWidth);
-    if (slides[index] && index !== current) update(index);
-  });
+  function syncPosition() {
+    if (!stride) return;
+    const index = Math.round(track.scrollLeft / stride);
+    if (destination !== null && index !== destination) return;
+    destination = null;
+    if (index >= 0 && index <= slides.length - visible && index !== current) update(index);
+  }
+  track.addEventListener('scroll', syncPosition);
+  for (const event of ['touchstart', 'wheel', 'focusin', 'keydown']) {
+    track.addEventListener(event, () => { destination = null; }, { passive: true });
+  }
   function followFragment() {
     const index = slides.findIndex(slide => '#' + slide.id === location.hash);
     if (index >= 0) show(index);
   }
-  update(0);
+  measure();
+  new ResizeObserver(measure).observe(track);
   followFragment();
   window.addEventListener('hashchange', followFragment);
 }

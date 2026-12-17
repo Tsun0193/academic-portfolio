@@ -84,8 +84,52 @@
 .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1.3rem 0 2.5rem }
 .shelf h3 { display: flex; align-items: center; gap: .6rem; font-size: 1.15rem }
 .shelf svg { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linejoin: round }
-.shelf ul { margin: .9rem 0 0; padding: 0; list-style: none }
-.shelf li { margin-top: .55rem; font-size: .96rem; color: var(--muted) }
+.shelf section { min-width: 0; display: flex; flex-direction: column }
+.shelf ul {
+  --visible: 3;
+  --gap: 1rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + var(--gap)) / var(--visible) - var(--gap));
+  gap: var(--gap);
+  list-style: none;
+  margin: .5rem 0 0;
+  padding: .85rem 0 .6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.shelf .slider { scrollbar-width: none }
+.shelf li { scroll-snap-align: start; min-width: 0; line-height: 1.3 }
+.shelf a { display: block; color: var(--ink); font-size: 1rem; font-weight: 680 }
+.shelf a:focus-visible { outline: none }
+.shelf a:focus-visible img { outline: 3px solid var(--focus); outline-offset: -3px }
+.shelf img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  box-shadow: 0 3px 7px #16163715;
+  margin-bottom: .85rem;
+}
+.shelf small { display: block; margin-top: .3rem; color: var(--muted); font-size: .88rem }
+.shelf .controls { margin: auto 0 0; padding-top: .5rem; gap: .72rem }
+.shelf .controls span { font-size: .86rem }
+@media (min-width: 741px) and (max-width: 940px), (max-width: 510px) {
+  .shelf ul { --visible: 2 }
+}
+@media (hover: hover) {
+  .shelf a:hover img { transform: translateY(-4px); box-shadow: 0 6px 12px #16163724 }
+  .shelf a:hover { color: var(--accent) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shelf img { transition: transform .22s ease, box-shadow .22s ease }
+  button, .shelf a, body { transition: background-color .2s ease, color .2s ease, border-color .2s ease }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf a:hover img { transform: none }
+}
 #contact { border-top: 1px solid var(--line); padding: 2.5rem 0 0 }
 @media (max-width: 740px) {
   #timeline li { grid-template-columns: 5rem 1fr; gap: 1rem }
@@ -103,4 +147,5 @@
   #timeline, #papers { max-height: none !important; overflow: visible }
   .expand, .controls:not([hidden]), .viewport input { display: none }
   #studies.slider { display: block; overflow: visible }
+  .shelf ul { grid-auto-flow: row; grid-template-columns: repeat(3,1fr); overflow: visible }
 }

@@ -1,0 +1,29 @@
+Recommendation artwork sources
+
+Fight Club
+https://upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg
+
+Project Hail Mary
+https://upload.wikimedia.org/wikipedia/en/3/3b/Project_Hail_Mary_poster.jpg
+
+Oppenheimer
+https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg
+
+Primetime (2026), A24
+https://a24films.com/films/primetime
+https://api-asset-production.s3.amazonaws.com/media/images/theatrical_poster_Primetime.jpg
+
+Ted Lasso
+https://static.tvmaze.com/uploads/images/medium_portrait/634/1585930.jpg
+
+The Metamorphosis
+https://images.penguinrandomhouse.com/cover/450jpg/9789386538321
+
+To Kill a Mockingbird
+https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg
+
+The Trial
+https://images.penguinrandomhouse.com/cover/450jpg/9780805209990
+
+Le Petit Prince
+https://covers.openlibrary.org/b/isbn/9782070612758-L.jpg
