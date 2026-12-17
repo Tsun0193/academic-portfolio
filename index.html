@@ -1,6 +1,96 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Research portfolio of Dang Sy Duy: medical AI, neuroimaging, and multimodal learning."><title>Dang Sy Duy · Medical AI Research</title><link rel="stylesheet" href="./style.css"></head><body>
-<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="./"><span class="mark">D.</span> Dang Sy Duy</a><nav aria-label="Main navigation"><a aria-current="page" href="./">About</a><a href="./publications/">Publications</a><a href="./projects/">Projects</a><a href="./cv/">CV</a></nav></div></header>
-<main id="main" class="wrap"><section class="hero"><div><p class="eyebrow">HELLO, I'M DUY <span aria-hidden="true">✳</span></p><h1>Curious about how AI can help us ask <em>better medical questions.</em></h1><p class="lead">I’m Dang Sy Duy (Sy-Duy Dang), an AI engineer working at the intersection of medical imaging and machine learning. My current focus is neuroimaging and multimodal learning for neurodegenerative disease, especially how models reason with incomplete evidence.</p><div class="actions"><a class="button" href="./publications/">Explore my research <span aria-hidden="true">↗</span></a><a href="mailto:dduy193.cs@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></div></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="core">AI<br><small>×</small><br>Medicine</div><span class="art-label label-a">imaging</span><span class="art-label label-b">evidence</span><span class="art-label label-c">learning</span></div></section>
-<section class="section about" aria-labelledby="about-title"><div class="section-intro"><p class="eyebrow">01 / ABOUT</p><h2 id="about-title">The questions that<br>keep me working.</h2></div><div><p>I study how AI systems combine MRI with other medical evidence, how they behave when a modality is missing, and which parts of the evidence drive a decision. I also work on broader medical imaging problems such as brain tumor subtype classification.</p><p>Explainability and adaptive evidence acquisition are tools for examining these questions. My goal is careful evaluation of methods, without assuming that model performance alone implies clinical utility.</p><div class="inline-links"><a href="./CV.pdf">CV (PDF) ↗</a><a href="https://github.com/Tsun0193">GitHub ↗</a><a href="mailto:dduy193.cs@gmail.com">Email ↗</a></div></div></section>
-<section class="section" aria-labelledby="work-title"><div class="section-head"><div><p class="eyebrow">02 / SELECTED WORK</p><h2 id="work-title">Research highlights<span class="spark" aria-hidden="true">✳</span></h2></div><a href="./publications/">All publications ↗</a></div><div class="cards"><article class="card"><span class="tag">NEUROIMAGING · 2027</span><h3>NeuRL</h3><p>Cooperative evidence acquisition for agentic decisions under limited budgets.</p><p class="small">Accepted for poster presentation at WSDM Day 2027</p><a href="https://github.com/NeuroVietCH/NeuRL">View code ↗</a></article><article class="card"><span class="tag">MEDICAL IMAGING · 2026</span><h3>MEDIQA-CORE Task 1</h3><p>LLM-guided multimodal distillation for brain tumor subtype classification.</p><p class="small">1st place in the Task 1 track · CLEF Working Notes</p><a href="./publications/">Read details ↗</a></article></div></section>
-<section class="callout"><div><p class="eyebrow">OPEN TO RESEARCH CONVERSATIONS</p><h2>Let’s talk about medical AI.</h2><p>I’m especially interested in neuroimaging, multimodal learning, and evaluation with incomplete evidence.</p></div><a class="button" href="mailto:dduy193.cs@gmail.com">Email me ↗</a></section></main><footer class="wrap footer"><span>© 2026 Dang Sy Duy</span><span><a href="mailto:dduy193.cs@gmail.com">Email</a> · <a href="https://github.com/Tsun0193">GitHub</a></span></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medical AI research portfolio · Dang Sy Duy</title>
+  <meta name="description" content="Dang Sy Duy, AI engineer in Hanoi studying neuroimaging and multimodal learning for neurodegenerative disease.">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./assets/portfolio-01.css">
+  <script src="./assets/theme.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="./assets/mark.svg" alt="" width="34" height="34">Đặng Sỹ Duy</a>
+      <nav aria-label="Main">
+        <a aria-current="page" href="./">About</a>
+        <a href="./publications/">Publications</a>
+        <a href="./projects/">Projects</a>
+        <a href="./cv/">CV</a>
+      </nav>
+      <button hidden aria-label="Dark mode" aria-pressed="false"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+
+    <section class="hero" id="about">
+      <div>
+        <p class="location"><svg class="pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4.5 14.8 4.5 9a7.5 7.5 0 0 1 15 0C19.5 14.8 12 22 12 22Z"/><circle cx="12" cy="9" r="2.6"/></svg> Hanoi, Vietnam</p>
+        <h1>Hi, I’m <em>Duy.</em></h1>
+        <p>I’m Dang Sy Duy, an AI engineer studying how <strong>neuroimaging</strong> and <strong>multimodal learning</strong> can help us understand neurodegenerative diseases.</p>
+        <p>I study which parts of a brain MRI influence a model’s prediction and how it responds when clinical or genetic data are missing. I’m also interested in using medical images to detect and classify cancer.</p>
+        <div class="links">
+          <a href="mailto:dduy193.cs@gmail.com"><svg class="email" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Email</a>
+          <a href="https://github.com/Tsun0193"><svg class="github" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3c-4 1-4-2-6-3m12 6v-4c0-1-.3-1.5-1-2 4-.5 6-2 6-6 0-1.3-.5-2.5-1.5-3.4.3-1.1.3-2.3-.1-3.4C16.8 2.2 15 3 14 3.7a13 13 0 0 0-5 0C8 3 6 2.2 4.6 2.2a5 5 0 0 0-.1 3.4A4.8 4.8 0 0 0 3 9c0 4 2 5.5 6 6-.6.5-1 1.5-1 2"/></svg> GitHub</a>
+          <a href="./CV.pdf"><svg class="file" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg> CV (PDF)</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <img src="./assets/cortex.webp" width="494" height="386" alt="">
+        <svg viewBox="0 0 494 386" fill="none">
+          <ellipse cx="247" cy="193" rx="262" ry="89" transform="rotate(-28 247 193)" stroke="currentColor" stroke-dasharray="3 5"/>
+          <path d="M35 134V98M17 116H53M22 103L48 129M22 129L48 103" stroke="#fa883e" stroke-width="5"/>
+          <path d="M405 303q0 24-22 24 22 0 22 24 0-24 22-24-22 0-22-24" fill="currentColor"/>
+          <circle cx="437" cy="74" r="6" fill="#fa883e"/>
+          <circle cx="108" cy="330" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+    </section>
+    <section id="research">
+      <div class="heading">
+        <h2>Selected research</h2>
+        <a href="./projects/">All projects <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+
+    <article id="neurl" class="work">
+      <img src="./assets/network.svg" width="240" height="146" alt="">
+      <div>
+        <h3><a href="./projects/#neurl">NeuRL</a></h3>
+        <p>How can agents decide which brain regions to examine under a limited budget?</p>
+
+        <div class="meta"><span>Accepted for poster presentation at WSDM Day 2027</span><a href="https://github.com/NeuroVietCH/NeuRL">Code ↗</a></div>
+      </div>
+    </article>
+    <article id="alzheimers" class="work">
+      <img src="./assets/slices.svg" width="240" height="146" alt="">
+      <div>
+        <h3><a href="./projects/#alzheimers">Multimodal learning for Alzheimer’s disease</a></h3>
+        <p>What happens when a model trained with MRI, clinical records and genetic data has to work with one source missing?</p>
+
+        <div class="meta"><span>TRACE-MRI · Under review at CVPR 2027</span><a href="./publications/#alzheimers">Citation <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article>
+    <article id="mediqa" class="work">
+      <img src="./assets/cells.svg" width="240" height="146" alt="">
+      <div>
+        <h3><a href="./projects/#mediqa">Brain tumor subtype classification</a></h3>
+        <p>Can a model learn to distinguish tumor subtypes by combining information from different imaging modalities?</p>
+
+        <div class="meta"><span>1st place · ImageCLEFmed MEDIQA-CORE Task 1, 2026</span><a href="./publications/#mediqa">Citation <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article>
+    </section>
+    <section id="contact">
+      <h2>Get in touch</h2>
+      <p>I’m looking for MSc by Research opportunities starting in 2027. If you work on medical imaging or multimodal learning, I’d love to hear from you.</p>
+      <a href="mailto:dduy193.cs@gmail.com">dduy193.cs@gmail.com ↗</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Dang Sy Duy</span>
+    <a href="mailto:dduy193.cs@gmail.com">dduy193.cs@gmail.com</a>
+  </footer>
+</body>
+</html>

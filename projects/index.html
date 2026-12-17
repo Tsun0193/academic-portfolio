@@ -1,5 +1,61 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Selected medical AI research projects by Dang Sy Duy."><title>Projects · Dang Sy Duy</title><link rel="stylesheet" href="../style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap nav"><a class="brand" href="../"><span class="mark">D.</span> Dang Sy Duy</a><nav aria-label="Main navigation"><a href="../">About</a><a href="../publications/">Publications</a><a aria-current="page" href="./">Projects</a><a href="../cv/">CV</a></nav></div></header><main id="main" class="wrap"><div class="page-hero"><p class="eyebrow">RESEARCH / PROJECTS</p><h1>Questions in <em>progress.</em></h1><p>Three selected lines of work, with my role and the current evidence or status.</p></div><div class="list">
-<article class="entry"><span class="year">01 / MRI</span><div><h2>NeuRL · Budget-aware evidence acquisition</h2><p><strong>Question.</strong> How can agents choose useful regional MRI evidence under limited budgets?</p><p><strong>My contribution.</strong> I contributed to cooperative evidence acquisition using frozen encoders and patient-disjoint evaluation.</p><p class="meta">Accepted for poster presentation at WSDM Day 2027</p><p><a href="https://github.com/NeuroVietCH/NeuRL">Project repository ↗</a></p></div></article>
-<article class="entry"><span class="year">02 / AD</span><div><h2>Multimodal Alzheimer’s research</h2><p><strong>Question.</strong> How can MRI be combined with clinical and genetic evidence, and how should models be evaluated with missing modalities?</p><p><strong>My contribution.</strong> I investigate cross-modal knowledge distillation and learning under incomplete medical evidence. I also contribute to TRACE-MRI’s adaptive regional MRI evidence acquisition.</p><p class="meta">TRACE-MRI manuscript under review at CVPR 2027</p></div></article>
-<article class="entry"><span class="year">03 / TUMOR</span><div><h2>MEDIQA-CORE Task 1 · Brain tumor subtype classification</h2><p><strong>Question.</strong> Can multimodal distillation improve subtype classification?</p><p><strong>My contribution.</strong> As an equal first author, I co-developed a system combining NeuroVFM, GigaPath and LLM-guided distillation.</p><p class="meta">1st place in CLEF 2026 MEDIQA-CORE Task 1 among 92 submissions; macro-F1 0.985, per my CV</p></div></article>
-</div></main><footer class="wrap footer"><span>© 2026 Dang Sy Duy</span><span><a href="mailto:dduy193.cs@gmail.com">Email</a> · <a href="https://github.com/Tsun0193">GitHub</a></span></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research projects · Dang Sy Duy</title>
+  <meta name="description" content="Research questions and contributions in neuroimaging, missing modalities and brain tumor classification.">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/portfolio-01.css">
+  <script src="../assets/theme.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../"><img src="../assets/mark.svg" alt="" width="34" height="34">Đặng Sỹ Duy</a>
+      <nav aria-label="Main">
+        <a href="../">About</a>
+        <a href="../publications/">Publications</a>
+        <a aria-current="page" href="../projects/">Projects</a>
+        <a href="../cv/">CV</a>
+      </nav>
+      <button hidden aria-label="Dark mode" aria-pressed="false"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Research projects</h1>
+    <article id="neurl" class="work">
+      <img src="../assets/network.svg" width="240" height="146" alt="">
+      <div>
+        <h2>NeuRL</h2>
+        <p>How can agents decide which brain regions to examine under a limited budget?</p>
+        <p>I studied how agents can cooperate to select regions of a brain MRI for Alzheimer’s assessment. We used frozen encoders and kept each patient’s scans in a single evaluation split.</p>
+        <div class="meta"><span>Accepted for poster presentation at WSDM Day 2027</span><a href="https://github.com/NeuroVietCH/NeuRL">Code ↗</a></div>
+      </div>
+    </article>
+    <article id="alzheimers" class="work">
+      <img src="../assets/slices.svg" width="240" height="146" alt="">
+      <div>
+        <h2>Multimodal learning for Alzheimer’s disease</h2>
+        <p>What happens when a model trained with MRI, clinical records and genetic data has to work with one source missing?</p>
+        <p>I study cross-modal distillation, where a model with access to more sources of evidence teaches a model that uses fewer. In related work on TRACE-MRI, I contributed to a method for choosing which MRI region to examine next.</p>
+        <div class="meta"><span>TRACE-MRI · Under review at CVPR 2027</span><a href="../publications/#alzheimers">Citation <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article>
+    <article id="mediqa" class="work">
+      <img src="../assets/cells.svg" width="240" height="146" alt="">
+      <div>
+        <h2>Brain tumor subtype classification</h2>
+        <p>Can a model learn to distinguish tumor subtypes by combining information from different imaging modalities?</p>
+        <p>As a joint first author, I helped develop a system that combines NeuroVFM and GigaPath using LLM-guided distillation. Our team achieved a macro-F1 of 0.985 and ranked first among 92 submissions.</p>
+        <div class="meta"><span>1st place · ImageCLEFmed MEDIQA-CORE Task 1, 2026</span><a href="../publications/#mediqa">Citation <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Dang Sy Duy</span>
+    <a href="mailto:dduy193.cs@gmail.com">dduy193.cs@gmail.com</a>
+  </footer>
+</body>
+</html>
