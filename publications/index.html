@@ -7,6 +7,8 @@
   <meta name="description" content="Papers, posters and manuscripts by Dang Sy Duy in medical AI and machine learning.">
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../assets/portfolio-01.css">
+  <link rel="stylesheet" href="../assets/lists.css">
+  <script src="../assets/lists.js" defer></script>
   <script src="../assets/theme.js" defer></script>
 </head>
 <body>
@@ -25,7 +27,11 @@
   </header>
   <main id="main" class="wrap">
     <h1>Publications</h1>
-    <h2 class="sub">Papers and accepted work</h2>
+    <div class="paper-heading">
+      <h2 class="sub" id="papers-title">Papers and accepted work</h2>
+      <button hidden class="expand" aria-controls="papers" aria-expanded="false">Show all</button>
+    </div>
+    <div id="papers" class="scroll-list" role="region" aria-labelledby="papers-title" tabindex="0">
     <article class="entry" id="neurl"><span class="year">2027</span>
       <div>
         <h3>NeuRL: Cooperative Evidence Acquisition for Agentic Decisions under Limited Budgets</h3>
@@ -56,6 +62,7 @@
         <p class="meta">VLSP 2025, co-located with INLG 2025</p>
       </div>
     </article>
+    </div>
     <h2 class="sub">Manuscripts under review</h2>
     <article class="entry" id="alzheimers"><span class="year">CVPR</span>
       <div>

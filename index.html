@@ -7,6 +7,8 @@
   <meta name="description" content="Dang Sy Duy, AI engineer in Hanoi studying neuroimaging and multimodal learning for neurodegenerative disease.">
   <link rel="icon" href="./assets/mark.svg">
   <link rel="stylesheet" href="./assets/portfolio-01.css">
+  <link rel="stylesheet" href="./assets/lists.css">
+  <script src="./assets/lists.js" defer></script>
   <script src="./assets/theme.js" defer></script>
 </head>
 <body>
@@ -48,12 +50,30 @@
         </svg>
       </div>
     </section>
-    <section id="research">
+    <section id="news">
       <div class="heading">
-        <h2>Selected research</h2>
+        <h2 id="news-title">News</h2>
+        <button hidden class="expand" aria-controls="timeline" aria-expanded="false">Show all</button>
+      </div>
+      <ol id="timeline" class="scroll-list" aria-labelledby="news-title" tabindex="0">
+        <li><span>Upcoming</span><div><a href="./publications/#neurl">NeuRL</a> · Accepted for poster presentation at WSDM Day 2027</div></li>
+        <li><time datetime="2026-07">Jul 2026</time><div>Our team took <strong>1st place</strong> in <a href="./projects/#mediqa">ImageCLEFmed MEDIQA-CORE Task 1</a> for brain tumor subtype classification.</div></li>
+        <li><time datetime="2026-01">Jan 2026</time><div>I joined the Data Science &amp; Knowledge Technology Laboratory to study multimodal medical AI.</div></li>
+        <li><time datetime="2025-11">Nov 2025</time><div>I led a three-person team to <strong>3rd place nationally</strong> in the VLSP <a href="./publications/#translation">medical machine translation</a> competition.</div></li>
+        <li><time datetime="2025-03">Mar 2025</time><div>I joined RMIT University as a research assistant to study <a href="./publications/#graphs">graph neural networks for anomaly detection</a>.</div></li>
+        <li><time datetime="2024-11">Nov 2024</time><div>Our team was <strong>runner-up</strong> in the Generative AI track at the RMIT GenAI and Cyber Security Hackathon.</div></li>
+        <li><time datetime="2024-01">Jan 2024</time><div>I placed fourth in natural language processing at VLSP 2024.</div></li>
+        <li><time datetime="2023-11">Nov 2023</time><div>I joined Oraichain Labs as an AI research assistant working on financial data.</div></li>
+        <li><time datetime="2020-05">May 2020</time><div>I earned a silver medal in informatics at the Northern Delta and Coastal Areas Competition.</div></li>
+      </ol>
+    </section>
+    <section id="research" aria-labelledby="research-title">
+      <div class="heading">
+        <h2 id="research-title">Selected research</h2>
         <a href="./projects/">All projects <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       </div>
 
+    <div id="studies">
     <article id="neurl" class="work">
       <img src="./assets/network.svg" width="240" height="146" alt="">
       <div>
@@ -81,6 +101,34 @@
         <div class="meta"><span>1st place · ImageCLEFmed MEDIQA-CORE Task 1, 2026</span><a href="./publications/#mediqa">Citation <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
       </div>
     </article>
+    </div>
+    <div class="controls" hidden>
+      <button aria-label="Previous project" aria-controls="studies">←</button>
+      <input type="range" aria-label="Selected research project" aria-controls="studies" min="1" value="1" step="1">
+      <span aria-live="polite" aria-atomic="true"></span>
+      <button aria-label="Next project" aria-controls="studies">→</button>
+    </div>
+    </section>
+    <section id="recommendations">
+      <div class="heading"><h2>Recommendations</h2></div>
+      <div class="shelf">
+        <section>
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 9h4m-4 6h4M18 9h4m-4 6h4M6 12h12"/></svg>Movies to watch</h3>
+          <ul>
+            <li><a href="https://a24films.com/films/after-yang">After Yang</a> · Kogonada</li>
+            <li><a href="https://www.sonyclassics.com/film/thefather">The Father</a> · Florian Zeller</li>
+            <li><a href="https://www.focusfeatures.com/eternal_sunshine_of_the_spotless_mind">Eternal Sunshine of the Spotless Mind</a> · Michel Gondry</li>
+          </ul>
+        </section>
+        <section>
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15q6-1 10 1 4-2 10-1V4q-6 0-10 2v14"/></svg>Books to read</h3>
+          <ul>
+            <li><a href="https://www.penguinrandomhouse.com/books/538034/exhalation-by-ted-chiang/">Exhalation</a> · Ted Chiang</li>
+            <li><a href="https://www.penguinrandomhouse.com/books/258507/when-breath-becomes-air-by-paul-kalanithi/9780812988406/">When Breath Becomes Air</a> · Paul Kalanithi</li>
+            <li><a href="https://www.oliversacks.com/oliver-sacks-books/the-man-who-mistook-his-wife-for-a-hat/">The Man Who Mistook His Wife for a Hat</a> · Oliver Sacks</li>
+          </ul>
+        </section>
+      </div>
     </section>
     <section id="contact">
       <h2>Get in touch</h2>
